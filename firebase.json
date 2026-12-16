@@ -1,0 +1,28 @@
+{
+    "flutter":  {
+                    "platforms":  {
+                                      "android":  {
+                                                      "default":  {
+                                                                      "projectId":  "taskflow-15472",
+                                                                      "appId":  "1:17572005235:android:56284d45746c0be9187106",
+                                                                      "fileOutput":  "android/app/google-services.json"
+                                                                  }
+                                                  },
+                                      "dart":  {
+                                                   "lib/firebase_options.dart":  {
+                                                                                     "projectId":  "taskflow-15472",
+                                                                                     "configurations":  {
+                                                                                                            "android":  "1:17572005235:android:56284d45746c0be9187106",
+                                                                                                            "ios":  "1:17572005235:ios:bf8bcb011d89eacd187106",
+                                                                                                            "macos":  "1:17572005235:ios:bf8bcb011d89eacd187106",
+                                                                                                            "web":  "1:17572005235:web:8e055349568db423187106",
+                                                                                                            "windows":  "1:17572005235:web:e32f76019df2a0f0187106"
+                                                                                                        }
+                                                                                 }
+                                               }
+                                  }
+                },
+    "firestore":  {
+                      "rules":  "firestore.rules"
+                  }
+}

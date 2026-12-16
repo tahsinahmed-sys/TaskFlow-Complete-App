@@ -1,0 +1,67 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsUserTasks(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validTask(data) {
+      return data.keys().hasAll([
+          'title',
+          'description',
+          'dueDate',
+          'priority',
+          'completed',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'title',
+          'description',
+          'dueDate',
+          'priority',
+          'completed',
+          'createdAt'
+        ])
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 500
+        && data.description is string
+        && data.description.size() <= 10000
+        && data.dueDate is timestamp
+        && data.priority in ['low', 'medium', 'high']
+        && data.completed is bool
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId}/tasks/{taskId} {
+      allow get, list: if ownsUserTasks(userId);
+      allow create: if ownsUserTasks(userId)
+        && validTask(request.resource.data);
+      allow update: if ownsUserTasks(userId)
+        && validTask(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if ownsUserTasks(userId);
+    }
+
+    match /users/{userId}/deviceTokens/{deviceTokenId} {
+      allow read, delete: if ownsUserTasks(userId);
+      allow create, update: if ownsUserTasks(userId)
+        && request.resource.data.keys().hasAll([
+          'token',
+          'platform',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'token',
+          'platform',
+          'updatedAt'
+        ])
+        && request.resource.data.token is string
+        && request.resource.data.token.size() > 0
+        && request.resource.data.token.size() <= 4096
+        && request.resource.data.platform in ['android', 'iOS', 'macOS']
+        && request.resource.data.updatedAt is timestamp;
+    }
+  }
+}
