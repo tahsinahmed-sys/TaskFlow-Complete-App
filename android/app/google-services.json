@@ -12,7 +12,20 @@
           "package_name": "com.tahsin.taskflow"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "17572005235-g1hqqpkngtkidmhpbkj6io6cofhrv0g1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tahsin.taskflow",
+            "certificate_hash": "11457ebc0ea91ee0ca6d1cf16dd6f01d72ce7694"
+          }
+        },
+        {
+          "client_id": "17572005235-c00r8vlkrmfhn1hd0an9a8vg71ulkqm9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBd4mBFD9YU8EmMoZE5BNSovF3g5Evk4Js"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "17572005235-c00r8vlkrmfhn1hd0an9a8vg71ulkqm9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "17572005235-hs3i8cp9k920cg2ap77nps4hcn9ptqc2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.tahsin.taskflow"
+              }
+            }
+          ]
         }
       }
     }
